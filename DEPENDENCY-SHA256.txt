@@ -1,4 +1,5 @@
 # SHA-256 of original dependency files (not redistributed here)
+# 2026-12-26 archive baseline (Reference-v1.zip); not the latest wireless configuration
 7b26e33bfd84fbc5025fcb16994f7eda3224d15edcfc004d71c8761e08a766fd  BOOT/BOOTx64.efi
 11ba0b763d765fb82187214d1fa2ee5a9330f851461c12e34d532b7b91097875  OC/OpenCore.efi
 5f65afabfd02418d2204bfec5537d4306a4bb5ec031f04b3501a4156122f7f3f  OC/ACPI/SSDT-EC-USBX.aml
@@ -28,3 +29,11 @@ fbdd452f575139cd32c56a4b059b794be884262fb8e335d469dd4bfe4004853f  OC/Kexts/Voodo
 f3244382a43866138ff449b14f1e54fb069ad3e4b14cbc753858650efdbbce52  OC/Kexts/BlueToolFixup.kext/Contents/MacOS/BlueToolFixup
 090d0d149a23a38f9b5190c13462e069a60b57a56db277e073e1acde10dd9685  OC/Kexts/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan
 050a86856387f24a51dbb32ef432ad17d29c1c23df9b9474a768552fb8a953b6  OC/Kexts/AppleALC-SN6140.kext/Contents/MacOS/AppleALC
+
+# 2026-12-27: currently verified wireless binaries (not in Reference-v1.zip)
+5821f00336533444cead5c58d13394c830e509b5d4ceff5802ae1fdefea2f575  OC/Kexts/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan
+90e4e69ab5d562b26715f1880b9979a374d784974401184b3d7b4d944140060f  OC/Kexts/AirportMtkBtPatcher.kext/Contents/MacOS/AirportMtkBtPatcher
+# AirportMtkWlan: upstream full Sequoia v2.4.8 (not the Wi-Fi-only build)
+# AirportMtkBtPatcher: local test build 2.4.9, not an upstream release
+# BlueToolFixup: no longer enabled in current configuration
+

@@ -1,6 +1,6 @@
 # Third-party dependencies / 第三方依赖
 
-以下版本来自原稳定 EFI 中实际存在并启用的 Kext。先尝试匹配版本，不要无条件升级。第三方软件由各自原作者提供；未核实许可的二进制、固件和系统组件均不在本仓库内。
+以下主表保留 2026-12-26 原稳定 EFI 的归档基线（对应 v1 ZIP），并非 12 月 27 日晚的全部启用状态。最新无线差异见下文。先尝试匹配版本，不要无条件升级。第三方软件由各自原作者提供；未核实许可的二进制、固件和系统组件均不在本仓库内。
 
 | 组件 | 验证版本/说明 | 原作者或参考项目 |
 |---|---|---|
@@ -23,8 +23,21 @@
 | MtkBtIdMask | 1.0.0；来自 YYavicWiFi 0.8.0 Bluetooth 配套 | [YYavicWiFi](https://github.com/yusufcanyavic/YYavicWiFi/releases/tag/v0.8.0) |
 | AppleALC-SN6140 | 1.9.9 社区定制版，非标准 AppleALC；layout 15 | [蛟龙社区适配参考](https://github.com/gqm321/macos15-rtx5070-jiaolong), [AppleALC](https://github.com/acidanthera/AppleALC) |
 
-稳定配置的 Bluetooth 方案采用 MtkBtIdMask + BlueToolFixup，MT7922 的 USB VID/PID 为 13d3:3585，映射至 0489:e0d8。还需要从 YYavicWiFi 0.8.0 官方 release 获取对应固件 BT_RAM_CODE_MT7922_1_1_hdr.bin，并按上游说明安装至 /etc/bluetool/。不要同时开启 AirportMtkBtFw/Patcher；本机曾在其固件上传阶段卡住。
+12 月 26 日归档的 Bluetooth 方案采用 MtkBtIdMask + BlueToolFixup，MT7922 的 USB VID/PID 为 13d3:3585，映射至 0489:e0d8。还需要从 YYavicWiFi 0.8.0 官方 release 获取对应固件 BT_RAM_CODE_MT7922_1_1_hdr.bin，并按上游说明安装至 /etc/bluetool/。该历史基线不开启 AirportMtkBtFw/Patcher；本机曾在固件上传阶段卡住。
 
 HiDPI 文件对应 VendorID 2533 / ProductID 3422，只适用于匹配的内屏；安装于 /Library/Displays/Contents/Resources/Overrides/DisplayVendorID-9e5/DisplayProductID-d5e。原配置保留 nvfbhidpi=1。其他屏幕请先核对 ID。
 
-DEPENDENCY-SHA256.txt 中的散列用于核对原实际文件，不保证所有上游最新发布文件与其一致。未列出散列的系统组件仍需参照原作者的安装、签名与许可说明。
+## 2026-12-27 最新实机无线配置（未收入 v1 ZIP）
+
+| 组件 | 当前状态 | 来源 |
+|---|---|---|
+| AirportMtkWlan | 2.4.8，Sequoia 完整版本，启用 AWDL；不是 Wi-Fi-only 版本 | [v2.4.8](https://github.com/Arxusion/AirportMtkWlan/releases/tag/v2.4.8) |
+| AirportMtkBtPatcher | 2.4.9 **本地测试构建**，基于 2.4.8 加入本机 24H32 的 A2DP 时钟检查补丁 | [上游 v2.4.8](https://github.com/Arxusion/AirportMtkWlan/releases/tag/v2.4.8), [参考 BlueToolFixup commit](https://github.com/acidanthera/BrcmPatchRAM/commit/9fa6e54d85) |
+| MtkBtIdMask | 保留 1.0.0，13d3:3585 → 0489:e0d8 | 同归档 |
+| AirportMtkBtFw | 不启用，固件传输阶段曾卡住 | 同上游 |
+| BlueToolFixup | 不启用，避免与本地 AirportMtkBtPatcher 叠加 | 同归档 |
+
+在原稳定参数基础上新增 `-mtkawdl=1 -mtkbta2dpclock`。后者仅由本地实验性 Patcher 识别，并非官方 2.4.8 功能；不应在未确认系统构建与签名匹配的其他机器上照搬。
+
+详细过程、限制及复测见 [无线适配记录](WIRELESS-2026-12-27.md)。`DEPENDENCY-SHA256.txt` 的历史散列对应 v1 归档，新无线组件的散列分区记录。未列出散列的系统组件仍需参照原作者的安装、签名与许可说明。第三方二进制、系统文件和固件不在本仓库分发。
+
