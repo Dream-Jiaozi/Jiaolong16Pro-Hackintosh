@@ -64,6 +64,12 @@
 5. 先在外部 U 盘启动验证，再考虑部署到内置磁盘。USB 端口、BIOS 版本、屏幕、音频拓扑和 CPU/GPU 型号差异都可能造成不兼容；务必按自己的硬件核对。
 6. NVIDIA 驱动依赖 NullMoth 系统安装程序，并含有降低 SIP/AMFI 等安全保护的设置。它是实验性第三方驱动，不代表苹果正式支持。了解风险、备份数据并关注原作者说明；不要直接在生产环境或存储重要数据的系统上测试。
 
+## 许可证与署名 / License and attribution
+
+本仓库中 Dream-Jiaozi 有权授权的原创内容采用 [GNU GPL-3.0](LICENSE)（GPL-3.0-only）。允许商用与收费，但分发时需遵守 GPLv3 的源码与许可义务，并按第 7(b) 条保留合理的来源署名。详见 [NOTICE.md](NOTICE.md)，第三方组件及非原创部分保持各自原许可证。
+
+Suggested attribution: **Portions derived from Jiaolong16Pro-Hackintosh by Dream-Jiaozi** — [source repository](https://github.com/Dream-Jiaozi/Jiaolong16Pro-Hackintosh).
+
 ## 致谢
 
 感谢 OpenCore、AMD Vanilla、NullMoth、Acidanthera、VoodooI2C、AirportMtkWlan、YYavicWiFi、XHCILagFix 等开发者，以及社区机型适配研究。各第三方组件的著作权与许可归各原作者，本仓库不再分发未核实授权的驱动和固件；不包含 Apple 系统镜像、OEM 原始 ACPI 转储、旧配置或个人身份信息。
